@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Revelación de Género - Cristian & María</title>
 
-  <!-- Vista previa armoniosa para WhatsApp y redes sociales (sin textos repetitivos) -->
+  <!-- Vista previa armoniosa para WhatsApp y redes sociales -->
   <meta property="og:title" content="Cristian & María" />
   <meta property="og:description" content="Un hermoso bebé viene en camino... ¡Toca el sobre para abrir tu invitación!" />
   <meta property="og:image" content="https://cm-studio-30.github.io/Revelacion_de_Genero/portada_whatsapp.jpg" />
@@ -52,17 +52,19 @@
       filter: drop-shadow(0 8px 14px rgba(74, 53, 37, 0.14));
     }
 
-    /* Fondo continuo invertido: azules a la izquierda (Niño) y rosados a la derecha (Niña) */
+    /* Fondo dividido idéntico a la portada en toda la invitación: azul a la izquierda y rosado a la derecha */
     .phone-wrapper {
       width: 100%;
       max-width: 430px;
       background:
-        radial-gradient(circle at 10% 10%, rgba(214, 231, 243, 0.68) 0%, transparent 46%),
-        radial-gradient(circle at 90% 10%, rgba(246, 221, 227, 0.68) 0%, transparent 46%),
-        radial-gradient(circle at 8% 38%, rgba(214, 231, 243, 0.52) 0%, transparent 45%),
-        radial-gradient(circle at 92% 38%, rgba(246, 221, 227, 0.52) 0%, transparent 45%),
-        radial-gradient(circle at 10% 68%, rgba(214, 231, 243, 0.45) 0%, transparent 45%),
-        radial-gradient(circle at 90% 68%, rgba(246, 221, 227, 0.45) 0%, transparent 45%),
+        linear-gradient(
+          90deg,
+          rgba(191, 220, 240, 0.72) 0%,
+          rgba(191, 220, 240, 0.34) 28%,
+          rgba(251, 247, 242, 0.92) 50%,
+          rgba(243, 198, 208, 0.34) 72%,
+          rgba(243, 198, 208, 0.72) 100%
+        ),
         #fbf7f2;
       min-height: 100vh;
       position: relative;
@@ -82,11 +84,11 @@
 
     @keyframes envelopePulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.02); }
     }
 
     @keyframes hintGlow {
-      0%, 100% { opacity: 0.78; transform: translateY(0px); }
+      0%, 100% { opacity: 0.82; transform: translateY(0px); }
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
@@ -170,9 +172,9 @@
     .cloud-strip-left {
       position: absolute;
       left: -6px;
-      width: 142px;
+      width: 146px;
       height: auto;
-      opacity: 0.88;
+      opacity: 0.9;
       -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
       mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
     }
@@ -180,9 +182,9 @@
     .cloud-strip-right {
       position: absolute;
       right: -6px;
-      width: 142px;
+      width: 146px;
       height: auto;
-      opacity: 0.88;
+      opacity: 0.9;
       -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
       mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
     }
@@ -236,8 +238,30 @@
       filter: drop-shadow(0 1px 2px rgba(184, 142, 82, 0.25));
     }
 
+    /* Separador decorativo: dos líneas finas con corazón en el medio */
+    .heart-line-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 4px auto 0;
+    }
+
+    .heart-line-divider .h-line {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #9c7444, transparent);
+      opacity: 0.85;
+    }
+
+    .heart-line-divider .h-icon {
+      font-size: 0.68rem;
+      color: #8c6239;
+      line-height: 1;
+    }
+
     /* ==========================================================
-       1. PORTADA DEL SOBRE CON FONDO INVERTIDO (AZUL IZQ / ROSA DER)
+       1. PORTADA DEL SOBRE (SOBRE INMÓVIL Y TEXTO DESACOPLADO ARRIBA)
        ========================================================== */
     #envelope-screen {
       position: fixed;
@@ -250,15 +274,15 @@
       background:
         radial-gradient(circle at 18% 18%, rgba(191, 220, 240, 0.72) 0%, transparent 46%),
         radial-gradient(circle at 82% 18%, rgba(243, 198, 208, 0.72) 0%, transparent 46%),
-        radial-gradient(circle at 20% 88%, rgba(191, 220, 240, 0.48) 0%, transparent 42%),
-        radial-gradient(circle at 82% 88%, rgba(243, 198, 208, 0.48) 0%, transparent 42%),
+        radial-gradient(circle at 20% 88%, rgba(191, 220, 240, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 82% 88%, rgba(243, 198, 208, 0.52) 0%, transparent 42%),
         #fbf7f2;
       z-index: 1000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 16px 18px;
+      padding: 0 16px 20px;
       text-align: center;
       overflow: hidden;
       transition: opacity 0.85s ease, visibility 0.85s ease, transform 0.85s ease;
@@ -271,86 +295,93 @@
       pointer-events: none;
     }
 
+    /* Posicionado en absoluto para acercarlo al sobre SIN empujar el sobre hacia abajo */
     .env-header-group {
-      position: relative;
-      z-index: 5;
-      width: 100%;
+      position: absolute;
+      top: 158px;
+      right: 16px;
+      z-index: 7;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 4px;
+      text-align: center;
     }
 
-    .bears-with-leaves-stage {
-      position: relative;
-      display: inline-flex;
+    .env-title-box {
+      width: 236px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      width: 270px;
-      margin-bottom: -10px;
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    .bears-with-leaves-stage .main-bears-img {
-      position: relative;
-      z-index: 3;
-      width: 215px;
-      max-width: 80%;
-      height: auto;
-      display: block;
-      transform: scaleX(-1);
-    }
-
-    .bear-leaf-left-blue {
-      position: absolute;
-      left: 20px;
-      bottom: 14px;
-      width: 56px;
-      height: auto;
-      z-index: 2;
-      transform: scaleX(-1) rotate(-10deg);
-      pointer-events: none;
-      filter: drop-shadow(0 3px 6px rgba(74, 53, 37, 0.12));
-    }
-
-    .bear-leaf-right-pink {
-      position: absolute;
-      right: 20px;
-      bottom: 14px;
-      width: 56px;
-      height: auto;
-      z-index: 2;
-      transform: scaleX(-1) rotate(10deg);
-      pointer-events: none;
-      filter: drop-shadow(0 3px 6px rgba(74, 53, 37, 0.12));
     }
 
     .cover-title-script {
       font-family: 'Alex Brush', cursive;
-      font-size: 3.15rem;
+      font-size: 3.1rem;
       font-weight: 400;
       color: var(--cafe-oscuro);
-      line-height: 0.94;
+      line-height: 0.9;
       text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
     }
 
     .cover-invite-text {
-      margin-top: 4px;
-      max-width: 310px;
+      margin-top: 5px;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.18rem;
+      font-size: 1.03rem;
       font-style: italic;
       font-weight: 600;
       line-height: 1.2;
+      white-space: nowrap;
       color: var(--cafe-medio);
       text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Sobre anclado en su posición original a la altura de la ramita izquierda */
+    .envelope-stage-wrapper {
+      position: relative;
+      z-index: 6;
+      width: 356px;
+      max-width: 95%;
+      margin-top: 255px;
+    }
+
+    /* Osita en tamaño sutil original (162px) y bajada para quedar superpuesta en el borde del sobre */
+    .cover-girl-bear-balloons {
+      position: absolute;
+      left: -6px;
+      top: -124px;
+      width: 162px;
+      z-index: 8;
+      pointer-events: none;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .cover-girl-bear-balloons img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Osito en tamaño sutil original (118px) y misma ubicación */
+    .cover-boy-bear-seated {
+      position: absolute;
+      right: -8px;
+      bottom: 24px;
+      width: 118px;
+      z-index: 8;
+      pointer-events: none;
+      animation: floatVertical 4.2s ease-in-out infinite;
+    }
+
+    .cover-boy-bear-seated img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .envelope-image-btn {
       position: relative;
       z-index: 6;
-      width: 345px;
-      max-width: 92%;
+      width: 100%;
       cursor: pointer;
       animation: envelopePulse 2.8s ease-in-out infinite;
       transition: transform 0.25s ease;
@@ -367,24 +398,30 @@
       filter: drop-shadow(0 14px 24px rgba(74, 53, 37, 0.25));
     }
 
+    .tap-envelope-hint-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2px;
+      animation: hintGlow 2.4s ease-in-out infinite;
+    }
+
     .tap-envelope-hint {
       display: block;
-      margin-top: -6px;
       color: var(--cafe-oscuro);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-style: italic;
       font-weight: 700;
       letter-spacing: 0.6px;
       text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
-      animation: hintGlow 2.4s ease-in-out infinite;
     }
 
     .photo-pass-overlap {
       position: relative;
       z-index: 5;
       width: 282px;
-      height: 162px;
+      height: 152px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -392,10 +429,10 @@
 
     .polaroid-card {
       position: relative;
-      width: 144px;
-      height: 158px;
+      width: 138px;
+      height: 148px;
       background: linear-gradient(180deg, #ffffff 0%, #fcf9f5 100%);
-      padding: 8px 8px 28px 8px;
+      padding: 8px 8px 25px 8px;
       border-radius: 2px;
       border: 1px solid rgba(210, 190, 165, 0.55);
       box-shadow:
@@ -432,7 +469,7 @@
       position: absolute;
       right: 12px;
       bottom: -2px;
-      width: 142px;
+      width: 136px;
       height: auto;
       z-index: 4;
       transform: rotate(7.5deg);
@@ -540,16 +577,28 @@
       transform: scaleX(-1);
     }
 
-    .hero-bears-wrap .bear-leaf-left-blue {
+    .bear-leaf-left-blue {
+      position: absolute;
       left: 22px;
       bottom: 18px;
       width: 66px;
+      height: auto;
+      z-index: 2;
+      transform: scaleX(-1) rotate(-10deg);
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(74, 53, 37, 0.12));
     }
 
-    .hero-bears-wrap .bear-leaf-right-pink {
+    .bear-leaf-right-pink {
+      position: absolute;
       right: 22px;
       bottom: 18px;
       width: 66px;
+      height: auto;
+      z-index: 2;
+      transform: scaleX(-1) rotate(10deg);
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(74, 53, 37, 0.12));
     }
 
     .parents-stage {
@@ -562,7 +611,6 @@
       z-index: 4;
     }
 
-    /* Arco se mantiene en 274x360 y ustedes suben un 30% (288px) tocando arriba */
     .parents-watercolor-composition {
       position: relative;
       width: 274px;
@@ -614,12 +662,12 @@
     }
 
     /* ==========================================================
-       4. FECHA, CUENTA REGRESIVA Y ECOGRAFÍA CON OSITO ASOMBRADO A LA DERECHA
+       4. FECHA, CUENTA REGRESIVA Y ECOGRAFÍA CON CONSTELACIÓN DE ESTRELLAS
        ========================================================== */
     .date-countdown-section {
       position: relative;
       z-index: 3;
-      padding: 12px 0 24px;
+      padding: 12px 0 12px;
       text-align: center;
     }
 
@@ -728,7 +776,6 @@
       border: 1px solid rgba(0, 0, 0, 0.06);
     }
 
-    /* Nuevo osito tierno mirando asombrado hacia la ecografía (lado derecho) */
     .ultrasound-amazed-bear {
       position: absolute;
       right: -2px;
@@ -770,7 +817,81 @@
     }
 
     /* ==========================================================
-       5. SUPERPOSICIÓN ALINEADA ABAJO: RECEPCIÓN + CONFIRMACIÓN + CUBOS ABC
+       5. VESTIMENTA Y PREDICCIÓN
+       ========================================================== */
+    .dress-section-wrapper {
+      position: relative;
+      z-index: 6;
+      padding: 16px 18px 8px;
+    }
+
+    .dress-activity-card {
+      position: relative;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.8px solid #d4b58f;
+      border-radius: 18px;
+      padding: 18px 16px;
+      max-width: 344px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(74, 53, 37, 0.1);
+    }
+
+    .dress-headline {
+      font-size: 1.34rem;
+      font-weight: 700;
+      color: var(--cafe-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .dress-text {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: var(--cafe-medio);
+      margin-bottom: 14px;
+    }
+
+    .activity-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a67d, transparent);
+      margin: 0 auto 12px;
+      width: 85%;
+    }
+
+    .activity-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--cafe-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .team-card-blue {
+      background: linear-gradient(180deg, #f2f8fc 0%, #e1eff8 100%);
+      border: 1.5px solid #b4d2e8;
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .team-card-pink {
+      background: linear-gradient(180deg, #fdf3f5 0%, #fae4e9 100%);
+      border: 1.5px solid #e7b5c1;
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .team-emoji { font-size: 1.35rem; margin-bottom: 2px; }
+    .team-name { font-weight: 700; font-size: 1.06rem; color: var(--cafe-oscuro); }
+    .team-gift { font-size: 0.98rem; color: var(--cafe-medio); line-height: 1.25; margin-top: 3px; }
+
+    /* ==========================================================
+       6. SUPERPOSICIÓN ALINEADA ABAJO: RECEPCIÓN + CONFIRMACIÓN + CUBOS ABC
        ========================================================== */
     .superposed-story-stack {
       position: relative;
@@ -779,7 +900,6 @@
       margin-top: 6px;
     }
 
-    /* Arco color miel alargado abajo hasta terminar en la misma línea de Confirmación */
     .honey-oval-right {
       position: relative;
       z-index: 2;
@@ -793,7 +913,6 @@
       box-shadow: 0 10px 26px rgba(74, 53, 37, 0.13);
     }
 
-    /* Pin de ubicación oscuro con circulitos concéntricos que se expanden y contraen */
     .animated-location-pin {
       width: 52px;
       height: 52px;
@@ -832,6 +951,8 @@
       color: var(--cafe-oscuro);
       line-height: 1;
       margin-bottom: 4px;
+      position: relative;
+      z-index: 3;
     }
 
     .reception-place {
@@ -839,6 +960,8 @@
       font-weight: 700;
       color: var(--cafe-oscuro);
       margin-bottom: 2px;
+      position: relative;
+      z-index: 3;
     }
 
     .reception-sub-note {
@@ -846,6 +969,8 @@
       font-style: italic;
       color: #5b422e;
       margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
     }
 
     .map-interactive-card {
@@ -957,7 +1082,6 @@
       line-height: 1;
     }
 
-    /* Arco blanco hueso de Confirmación alineado exactamente con la base de Recepción */
     .rsvp-arch-left-overlap {
       position: relative;
       z-index: 5;
@@ -982,7 +1106,6 @@
       box-shadow: 0 -6px 24px rgba(74, 53, 37, 0.11), 6px 10px 22px rgba(74, 53, 37, 0.08);
     }
 
-    /* Osito corrido un pelín a la izquierda (left: 4px) sin cortarse en el borde */
     .bear-seated-on-arch {
       position: absolute;
       top: -206px;
@@ -999,7 +1122,6 @@
       display: block;
     }
 
-    /* Cubos A B C más grandes y montados sobre el borde derecho de Confirmación */
     .abc-blocks-corner {
       position: absolute;
       right: -3px;
@@ -1061,87 +1183,19 @@
     }
 
     /* ==========================================================
-       6. VESTIMENTA Y PREDICCIÓN (DEBAJO DE CONFIRMACIÓN)
+       7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE (405px) Y GRACIAS
        ========================================================== */
-    .bottom-cards-wrapper {
+    .closing-wrapper {
       position: relative;
       z-index: 6;
-      padding: 26px 18px 28px;
+      padding: 28px 18px 28px;
     }
 
-    .dress-activity-card {
-      position: relative;
-      z-index: 6;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.8px solid #d4b58f;
-      border-radius: 18px;
-      padding: 18px 16px;
-      max-width: 344px;
-      margin: 0 auto 22px;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(74, 53, 37, 0.1);
-    }
-
-    .dress-headline {
-      font-size: 1.34rem;
-      font-weight: 700;
-      color: var(--cafe-oscuro);
-      margin-bottom: 6px;
-    }
-
-    .dress-text {
-      font-size: 1.04rem;
-      line-height: 1.35;
-      color: var(--cafe-medio);
-      margin-bottom: 14px;
-    }
-
-    .activity-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #c9a67d, transparent);
-      margin: 0 auto 12px;
-      width: 85%;
-    }
-
-    .activity-title {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--cafe-oscuro);
-      margin-bottom: 10px;
-    }
-
-    .teams-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .team-card-blue {
-      background: linear-gradient(180deg, #f2f8fc 0%, #e1eff8 100%);
-      border: 1.5px solid #b4d2e8;
-      border-radius: 12px;
-      padding: 12px 8px;
-    }
-
-    .team-card-pink {
-      background: linear-gradient(180deg, #fdf3f5 0%, #fae4e9 100%);
-      border: 1.5px solid #e7b5c1;
-      border-radius: 12px;
-      padding: 12px 8px;
-    }
-
-    .team-emoji { font-size: 1.35rem; margin-bottom: 2px; }
-    .team-name { font-weight: 700; font-size: 1.06rem; color: var(--cafe-oscuro); }
-    .team-gift { font-size: 0.98rem; color: var(--cafe-medio); line-height: 1.25; margin-top: 3px; }
-
-    /* ==========================================================
-       7. CIERRE CON OSITO EN NUBE (+20% ADICIONAL = 405px Y PEGADO A "GRACIAS")
-       ========================================================== */
     .closing-area {
       position: relative;
       z-index: 6;
       text-align: center;
-      padding-bottom: 18px;
+      padding-bottom: 12px;
     }
 
     .closing-bear-cloud {
@@ -1190,7 +1244,7 @@
   </div>
 
   <!-- =======================================================================
-       1. PORTADA CON GLOBOS SOLO EN ESQUINAS SUPERIORES + NUBES INVERTIDAS
+       1. PORTADA CON SOBRE FIJO EN SU POSICIÓN ORIGINAL Y TEXTO ACERCADO ARRIBA
        ======================================================================= -->
   <div id="envelope-screen">
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-left">
@@ -1208,7 +1262,7 @@
       <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 265px;">
       <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 260px;">
 
-      <!-- Estrellas grandes y pequeñas juntas más tupidas (portada) -->
+      <!-- Estrellas y puntos decorativos de portada -->
       <img src="estrella_dorada.png" alt="" class="star-png" style="left: 44px; top: 152px; width: 23px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 66px; top: 174px; width: 12px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 24px; top: 205px; width: 16px;">
@@ -1224,7 +1278,6 @@
       <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 34px; top: 450px; width: 19px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 54px; top: 472px; width: 12px;">
 
-      <!-- Puntos dorados tupidos y bien visibles (grandes, medianos y pequeños) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 132px; width: 11px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 58px; top: 140px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 180px; width: 8px;">
@@ -1246,21 +1299,43 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 508px; width: 7px;">
     </div>
 
+    <!-- Título bajado hacia el sobre en posición absoluta para no mover el sobre -->
     <div class="env-header-group">
-      <div class="bears-with-leaves-stage">
-        <img src="hoja_azul.png" alt="" class="bear-leaf-left-blue">
-        <img src="ositos_pareja.png" alt="Ositos Acuarela" class="main-bears-img art-shadow">
-        <img src="hoja_rosa.png" alt="" class="bear-leaf-right-pink">
+      <div class="env-title-box">
+        <div class="cover-title-script">Revelación<br>de Género</div>
+        <p class="cover-invite-text">Un hermoso bebé viene en camino...</p>
+        <div class="heart-line-divider" aria-hidden="true">
+          <span class="h-line"></span>
+          <span class="h-icon">♥</span>
+          <span class="h-line"></span>
+        </div>
       </div>
-      <div class="cover-title-script">Revelación de Género</div>
-      <p class="cover-invite-text">Un hermoso bebé viene en camino...</p>
     </div>
 
-    <div class="envelope-image-btn" id="open-envelope-btn">
-      <img src="sobre_portada.png" alt="Abrir invitación">
-      <span class="tap-envelope-hint">✨ Toca el sobre para abrir ✨</span>
+    <!-- Sobre en su posición original alineado con la ramita de hojas izquierda -->
+    <div class="envelope-stage-wrapper">
+      <div class="cover-girl-bear-balloons">
+        <img src="osita_globos_portada.png" alt="Osita con globos" class="art-shadow">
+      </div>
+
+      <div class="cover-boy-bear-seated">
+        <img src="osito_gorra_portada.png" alt="Osito con gorra" class="art-shadow">
+      </div>
+
+      <div class="envelope-image-btn" id="open-envelope-btn">
+        <img src="sobre_portada.png" alt="Abrir invitación">
+        <div class="tap-envelope-hint-wrap">
+          <span class="tap-envelope-hint">Toca el sobre para abrir</span>
+          <div class="heart-line-divider" aria-hidden="true">
+            <span class="h-line"></span>
+            <span class="h-icon">♥</span>
+            <span class="h-line"></span>
+          </div>
+        </div>
+      </div>
     </div>
 
+    <!-- Polaroid + Sticker "¡Con Amor!" -->
     <div class="photo-pass-overlap">
       <div class="polaroid-card">
         <div class="polaroid-tape"></div>
@@ -1271,7 +1346,7 @@
   </div>
 
   <!-- =======================================================================
-       2. TARJETA INTERIOR CON GLOBOS SOLO EN ESQUINAS SUPERIORES
+       2. TARJETA INTERIOR CON FONDO DIVIDIDO AZUL/ROSA HASTA ABAJO Y NUBES COMPLETAS
        ======================================================================= -->
   <div class="phone-wrapper">
 
@@ -1279,7 +1354,7 @@
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-left">
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-right">
 
-    <!-- Capa continua de nubes acuarela (azul a la izquierda, rosa a la derecha) -->
+    <!-- Capa continua de nubes acuarela hasta el final detrás de Confirmación -->
     <div class="side-clouds-layer">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 60px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 260px;">
@@ -1290,6 +1365,9 @@
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 1260px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 1460px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 1660px;">
+      <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 1860px;">
+      <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 2060px;">
+      <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 2260px;">
 
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 60px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 260px;">
@@ -1300,6 +1378,9 @@
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 1260px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 1460px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 1660px;">
+      <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 1860px;">
+      <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 2060px;">
+      <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 2260px;">
 
       <!-- Ramitas pegadas a cada pared -->
       <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 235px;">
@@ -1312,7 +1393,7 @@
       <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1110px;">
       <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1730px;">
 
-      <!-- Estrellas grandes + estrellas pequeñas cerquita (tupidas en toda la tarjeta) -->
+      <!-- Estrellas superiores -->
       <img src="estrella_dorada.png" alt="" class="star-png" style="left: 44px; top: 142px; width: 23px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 66px; top: 166px; width: 12px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 22px; top: 194px; width: 16px;">
@@ -1335,36 +1416,54 @@
       <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 26px; top: 798px; width: 19px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 44px; top: 822px; width: 12px;">
 
-      <!-- Estrellas alrededor de la ecografía -->
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 22px; top: 960px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 46px; top: 984px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 62px; top: 1025px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 28px; top: 1065px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 54px; top: 1105px; width: 21px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 34px; top: 1132px; width: 11px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 64px; top: 1165px; width: 15px;">
+      <!-- GRAN CONSTELACIÓN TUPIDA Y BRILLANTE ALREDEDOR DE LA ECOGRAFÍA (IZQUIERDA) -->
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 16px; top: 938px; width: 24px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 44px; top: 952px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 66px; top: 974px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 26px; top: 992px; width: 15px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 54px; top: 1018px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 18px; top: 1036px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 38px; top: 1058px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 68px; top: 1072px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 22px; top: 1094px; width: 23px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 52px; top: 1114px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 72px; top: 1138px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 30px; top: 1152px; width: 16px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 56px; top: 1178px; width: 21px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 18px; top: 1194px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 44px; top: 1216px; width: 17px;">
 
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 22px; top: 965px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 46px; top: 988px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 62px; top: 1030px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 28px; top: 1070px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 54px; top: 1110px; width: 21px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 34px; top: 1136px; width: 11px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 64px; top: 1170px; width: 15px;">
+      <!-- GRAN CONSTELACIÓN TUPIDA Y BRILLANTE ALREDEDOR DE LA ECOGRAFÍA (DERECHA) -->
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 16px; top: 942px; width: 24px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 44px; top: 956px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 66px; top: 978px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 26px; top: 996px; width: 15px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 54px; top: 1022px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 18px; top: 1040px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 38px; top: 1062px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 68px; top: 1076px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 22px; top: 1098px; width: 23px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 52px; top: 1118px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 72px; top: 1142px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 30px; top: 1156px; width: 16px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 56px; top: 1182px; width: 21px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 18px; top: 1198px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 44px; top: 1220px; width: 17px;">
 
-      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 36px; top: 1300px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 20px; top: 1324px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 36px; top: 1314px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 20px; top: 1338px; width: 12px;">
+      <!-- Estrellas inferiores -->
+      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 36px; top: 1340px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 20px; top: 1364px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 36px; top: 1354px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 20px; top: 1378px; width: 12px;">
 
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 42px; top: 1600px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 24px; top: 1648px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 56px; top: 1628px; width: 11px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 42px; top: 1604px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 24px; top: 1652px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 56px; top: 1632px; width: 11px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 38px; top: 2040px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 22px; top: 2088px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 54px; top: 2068px; width: 11px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 38px; top: 2044px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 22px; top: 2092px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 54px; top: 2072px; width: 11px;">
 
-      <!-- Puntos dorados tupidos y más grandes (estilo portada de WhatsApp) -->
+      <!-- Puntos dorados tupidos (izquierda) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 122px; width: 11px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 60px; top: 132px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 34px; top: 174px; width: 8px;">
@@ -1384,7 +1483,7 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 20px; top: 885px; width: 10px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 38px; top: 915px; width: 7px;">
 
-      <!-- Lluvia tupida de puntos dorados grandes y medianos junto a la ecografía (izquierda) -->
+      <!-- Puntos dorados tupidos junto a la ecografía (izquierda) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 46px; top: 945px; width: 11px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 72px; top: 972px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1008px; width: 9px;">
@@ -1396,13 +1495,13 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 68px; top: 1205px; width: 8px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1245px; width: 10px;">
 
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1455px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 44px; top: 1490px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 56px; top: 1565px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 1835px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 54px; top: 1862px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1495px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 44px; top: 1530px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 56px; top: 1625px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 2145px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 54px; top: 2182px; width: 7px;">
 
-      <!-- Puntos dorados tupidos y más grandes (derecha) -->
+      <!-- Puntos dorados tupidos (derecha) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 124px; width: 11px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 60px; top: 134px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 34px; top: 176px; width: 8px;">
@@ -1422,7 +1521,7 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 20px; top: 890px; width: 10px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 38px; top: 920px; width: 7px;">
 
-      <!-- Lluvia tupida de puntos dorados grandes y medianos junto a la ecografía (derecha) -->
+      <!-- Puntos dorados tupidos junto a la ecografía (derecha) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 46px; top: 950px; width: 11px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 72px; top: 976px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1012px; width: 9px;">
@@ -1434,11 +1533,11 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 68px; top: 1208px; width: 8px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1248px; width: 10px;">
 
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1460px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 1495px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 56px; top: 1570px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 1840px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 54px; top: 1866px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1500px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 1535px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 56px; top: 1630px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 2150px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 54px; top: 2186px; width: 7px;">
     </div>
 
     <!-- SECCIÓN PAPÁS CON EL ARCO MEDIANO Y USTEDES +30% MÁS GRANDES -->
@@ -1463,7 +1562,7 @@
       </div>
     </section>
 
-    <!-- FECHA + CUENTA REGRESIVA + ECOGRAFÍA CON OSITO ASOMBRADO A LA DERECHA -->
+    <!-- FECHA + CUENTA REGRESIVA + ECOGRAFÍA CON OSITO ASOMBRADO -->
     <section class="date-countdown-section">
       <div class="date-row">
         <div class="date-wing">SÁBADO<br>ENERO</div>
@@ -1500,12 +1599,52 @@
     </section>
 
     <!-- =======================================================================
-         5. RECEPCIÓN (DERECHA) + CONFIRMACIÓN (IZQUIERDA) + CUBOS ABC (DERECHA)
+         5. VESTIMENTA Y PREDICCIÓN
+         ======================================================================= -->
+    <div class="dress-section-wrapper">
+      <div class="dress-activity-card">
+        <div class="dress-headline">Acompáñanos vistiendo de blanco</div>
+        <p class="dress-text">
+          Si te es posible, ven con prendas blancas para llenar este momento especial de luz y armonía.
+        </p>
+
+        <div class="activity-divider"></div>
+
+        <div class="activity-title">¿Cuál es tu predicción?</div>
+        <div class="teams-grid">
+          <div class="team-card-blue">
+            <div class="team-emoji">🩵</div>
+            <div class="team-name">Team Niño</div>
+            <div class="team-gift">Trae pañales</div>
+          </div>
+
+          <div class="team-card-pink">
+            <div class="team-emoji">🎀</div>
+            <div class="team-name">Team Niña</div>
+            <div class="team-gift">Trae pañitos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         6. RECEPCIÓN (DERECHA) + CONFIRMACIÓN (IZQUIERDA) + CUBOS ABC (DERECHA)
          ======================================================================= -->
     <div class="superposed-story-stack">
 
-      <!-- Bloque derecho: Recepción Las Aradas (baja hasta la línea inferior exacta de Confirmación) -->
+      <!-- Bloque derecho: Recepción Las Aradas -->
       <section class="honey-oval-right">
+        <!-- 3 estrellitas blancas asimétricas y desorganizadas junto a los textos de Recepción -->
+        <svg class="white-sparkle-star star-d2" style="right: 42px; top: 62px; width: 17px; height: 17px;" viewBox="0 0 24 24">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffffff"/>
+        </svg>
+        <svg class="white-sparkle-star star-d1" style="left: 36px; top: 108px; width: 13px; height: 13px;" viewBox="0 0 24 24">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffffff"/>
+        </svg>
+        <svg class="white-sparkle-star star-d4" style="right: 24px; top: 156px; width: 15px; height: 15px;" viewBox="0 0 24 24">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffffff"/>
+        </svg>
+
         <!-- Pin oscuro minimalista con círculos inferiores animados -->
         <div class="animated-location-pin" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1541,7 +1680,7 @@
           <span>📍</span> Abrir ruta en Google Maps
         </a>
 
-        <!-- Constelación tupida y natural de estrellitas blancas encima de los cubos ABC -->
+        <!-- Constelación de estrellitas blancas encima de los cubos ABC -->
         <svg class="white-sparkle-star" style="right: 34px; bottom: 288px; width: 21px; height: 21px;" viewBox="0 0 24 24">
           <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffffff"/>
         </svg>
@@ -1568,7 +1707,7 @@
         </svg>
       </section>
 
-      <!-- Cubos A B C más grandes y montados sobre el borde derecho de Confirmación -->
+      <!-- Cubos A B C montados sobre el borde derecho de Confirmación -->
       <div class="abc-blocks-corner">
         <img src="cubos_abc.png" alt="Cubos ABC">
       </div>
@@ -1613,34 +1752,9 @@
     </div>
 
     <!-- =======================================================================
-         6. VESTIMENTA, PREDICCIÓN Y CIERRE ILUSTRADO
+         7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE (405px) Y GRACIAS
          ======================================================================= -->
-    <div class="bottom-cards-wrapper">
-      <div class="dress-activity-card">
-        <div class="dress-headline">Acompáñanos vistiendo de blanco</div>
-        <p class="dress-text">
-          Si te es posible, ven con prendas blancas para llenar este momento especial de luz y armonía.
-        </p>
-
-        <div class="activity-divider"></div>
-
-        <div class="activity-title">¿Cuál es tu predicción?</div>
-        <div class="teams-grid">
-          <div class="team-card-blue">
-            <div class="team-emoji">🩵</div>
-            <div class="team-name">Team Niño</div>
-            <div class="team-gift">Trae pañales</div>
-          </div>
-
-          <div class="team-card-pink">
-            <div class="team-emoji">🎀</div>
-            <div class="team-name">Team Niña</div>
-            <div class="team-gift">Trae pañitos</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cierre ilustrado con osito en nube +20% más grande en el mismo lugar -->
+    <div class="closing-wrapper">
       <div class="closing-area">
         <div class="closing-bear-cloud">
           <img src="osito_nube.png" alt="Osito dormido en nube" class="art-shadow">
