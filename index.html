@@ -6,8 +6,8 @@
   <title>Revelación de Género - Cristian & María</title>
 
   <!-- Vista previa armoniosa para WhatsApp y redes sociales -->
-  <meta property="og:title" content="Cristian & María" />
-  <meta property="og:description" content="Un hermoso bebé viene en camino... ¡Toca el sobre para abrir tu invitación!" />
+  <meta property="og:title" content="Invitación Oficial · Revelación de Género" />
+  <meta property="og:description" content="Tenemos una noticia que nos llena el corazón. Toca aquí para ver los detalles." />
   <meta property="og:image" content="https://cm-studio-30.github.io/Revelacion_de_Genero/portada_whatsapp.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="675" />
@@ -157,6 +157,23 @@
     }
 
     /* ==========================================================
+       PASTO INFERIOR ANCLADO MÁS ABAJO (SE VE APROX. LA MITAD SUPERIOR)
+       ========================================================== */
+    .bottom-grass-border {
+      position: absolute;
+      bottom: -62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112%;
+      max-width: none;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      opacity: 0.96;
+    }
+
+    /* ==========================================================
        CAPAS DECORATIVAS DE NUBES CONTINUAS, RAMITAS, ESTRELLAS Y PUNTOS
        ========================================================== */
     .side-clouds-layer {
@@ -261,7 +278,7 @@
     }
 
     /* ==========================================================
-       1. PORTADA DEL SOBRE (SOBRE INMÓVIL Y TEXTO DESACOPLADO ARRIBA)
+       1. PORTADA DEL SOBRE
        ========================================================== */
     #envelope-screen {
       position: fixed;
@@ -295,11 +312,10 @@
       pointer-events: none;
     }
 
-    /* Posicionado en absoluto para acercarlo al sobre SIN empujar el sobre hacia abajo */
     .env-header-group {
       position: absolute;
-      top: 158px;
-      right: 16px;
+      top: 148px;
+      right: 30px;
       z-index: 7;
       display: flex;
       flex-direction: column;
@@ -335,7 +351,6 @@
       text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
     }
 
-    /* Sobre anclado en su posición original a la altura de la ramita izquierda */
     .envelope-stage-wrapper {
       position: relative;
       z-index: 6;
@@ -344,12 +359,11 @@
       margin-top: 255px;
     }
 
-    /* Osita en tamaño sutil original (162px) y bajada para quedar superpuesta en el borde del sobre */
     .cover-girl-bear-balloons {
       position: absolute;
       left: -6px;
-      top: -124px;
-      width: 162px;
+      top: -154px;
+      width: 172px;
       z-index: 8;
       pointer-events: none;
       animation: floatSlow 4.5s ease-in-out infinite;
@@ -361,12 +375,11 @@
       display: block;
     }
 
-    /* Osito en tamaño sutil original (118px) y misma ubicación */
     .cover-boy-bear-seated {
       position: absolute;
       right: -8px;
-      bottom: 24px;
-      width: 118px;
+      bottom: 20px;
+      width: 120px;
       z-index: 8;
       pointer-events: none;
       animation: floatVertical 4.2s ease-in-out infinite;
@@ -402,7 +415,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 2px;
+      margin-top: -25px;
       animation: hintGlow 2.4s ease-in-out infinite;
     }
 
@@ -425,6 +438,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      top: -35px;
     }
 
     .polaroid-card {
@@ -478,7 +492,7 @@
     }
 
     /* ==========================================================
-       2. BOTÓN FLOTANTE DE MÚSICA CON RELIEVE 3D SUTIL
+       2. BOTÓN FLOTANTE DE MÚSICA
        ========================================================== */
     .music-floating {
       position: fixed;
@@ -526,12 +540,12 @@
     }
 
     /* ==========================================================
-       3. SECCIÓN HERO INTERIOR CON ARCO ACUARELA Y PAPÁS +30% MÁS GRANDES
+       3. SECCIÓN HERO INTERIOR CON ARCO ACUARELA Y PAPÁS
        ========================================================== */
     .hero-section {
       position: relative;
       z-index: 3;
-      padding: 54px 18px 14px;
+      padding: 54px 18px 28px;
       text-align: center;
       background: transparent;
     }
@@ -560,7 +574,7 @@
     .hero-bears-wrap {
       position: relative;
       width: 315px;
-      margin: 2px auto -2px;
+      margin: 2px auto 12px;
       z-index: 4;
       display: flex;
       align-items: center;
@@ -591,7 +605,7 @@
 
     .bear-leaf-right-pink {
       position: absolute;
-      right: 22px;
+      right: 36px;
       bottom: 18px;
       width: 66px;
       height: auto;
@@ -604,7 +618,7 @@
     .parents-stage {
       position: relative;
       max-width: 390px;
-      margin: 6px auto 6px;
+      margin: 12px auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -662,12 +676,12 @@
     }
 
     /* ==========================================================
-       4. FECHA, CUENTA REGRESIVA Y ECOGRAFÍA CON CONSTELACIÓN DE ESTRELLAS
+       4. FECHA, CUENTA REGRESIVA Y ECOGRAFÍA REALZADA
        ========================================================== */
     .date-countdown-section {
       position: relative;
       z-index: 3;
-      padding: 12px 0 12px;
+      padding: 20px 0 26px;
       text-align: center;
     }
 
@@ -676,7 +690,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding: 0 20px;
     }
 
@@ -717,7 +731,7 @@
       border-radius: 12px;
       padding: 10px 18px;
       box-shadow: 0 6px 16px rgba(74, 53, 37, 0.08);
-      margin-bottom: 54px;
+      margin-bottom: 74px;
     }
 
     .cd-cell { min-width: 52px; text-align: center; }
@@ -734,12 +748,31 @@
     .ultrasound-hanging-stage {
       position: relative;
       width: 100%;
-      margin: 0 auto 14px;
+      margin: 0 auto;
       padding-top: 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
       animation: floatVertical 4.5s ease-in-out infinite;
+    }
+
+    /* Halo de luz dorada cálida detrás de la Polaroid de la ecografía */
+    .ultrasound-gold-halo {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(232, 189, 118, 0.62) 0%,
+        rgba(235, 198, 134, 0.28) 44%,
+        transparent 72%
+      );
+      z-index: 1;
+      pointer-events: none;
     }
 
     .clothespins-string-img {
@@ -762,10 +795,10 @@
       background: linear-gradient(180deg, #ffffff 0%, #fcf9f5 100%);
       padding: 12px 12px 36px 12px;
       border-radius: 2px;
-      border: 1px solid rgba(210, 190, 165, 0.6);
+      border: 1.5px solid rgba(208, 178, 134, 0.8);
       box-shadow:
-        0 14px 28px rgba(74, 53, 37, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.07);
+        0 14px 30px rgba(74, 53, 37, 0.22),
+        0 0 24px rgba(232, 189, 118, 0.45);
     }
 
     .ultrasound-polaroid-frame img {
@@ -792,103 +825,124 @@
       display: block;
     }
 
+    /* Emblema "Nuestro Bebé" subido cerca del borde inferior de la Polaroid */
     .baby-emblem-below {
+      position: relative;
+      z-index: 4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 2px;
+      gap: 9px;
+      margin-top: -10px;
       padding: 4px 16px;
     }
 
     .flourish-line {
-      width: 36px;
+      width: 34px;
       height: 1.2px;
       background: linear-gradient(90deg, transparent, var(--dorado), transparent);
     }
 
+    .baby-emblem-star {
+      width: 15px;
+      height: auto;
+      display: inline-block;
+      filter: drop-shadow(0 2px 4px rgba(184, 142, 82, 0.35));
+    }
+
     .baby-emblem-text {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: 1.56rem;
       font-weight: 700;
       font-style: italic;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: var(--cafe-oscuro);
+      text-shadow: 0 1px 6px rgba(251, 247, 242, 0.9);
     }
 
     /* ==========================================================
-       5. VESTIMENTA Y PREDICCIÓN
+       5. VESTIMENTA Y PREDICCIÓN (TÍTULO EN UNA SOLA LÍNEA DENTRO DEL MARCO)
        ========================================================== */
     .dress-section-wrapper {
       position: relative;
       z-index: 6;
-      padding: 16px 18px 8px;
+      padding: 20px 10px 20px;
     }
 
-    .dress-activity-card {
+    .dress-illustrated-card {
       position: relative;
       z-index: 6;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.8px solid #d4b58f;
-      border-radius: 18px;
-      padding: 18px 16px;
-      max-width: 344px;
+      width: 100%;
+      max-width: 382px;
       margin: 0 auto;
+      padding: 162px 44px 56px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(74, 53, 37, 0.1);
+      background-image: url('fondo_dinamica.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 12px 24px rgba(74, 53, 37, 0.14));
     }
 
     .dress-headline {
-      font-size: 1.34rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
       font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
       color: var(--cafe-oscuro);
       margin-bottom: 6px;
     }
 
     .dress-text {
-      font-size: 1.04rem;
-      line-height: 1.35;
+      font-size: 0.99rem;
+      line-height: 1.28;
       color: var(--cafe-medio);
-      margin-bottom: 14px;
+      max-width: 248px;
+      margin: 0 auto 11px;
     }
 
     .activity-divider {
       height: 1px;
       background: linear-gradient(90deg, transparent, #c9a67d, transparent);
-      margin: 0 auto 12px;
-      width: 85%;
+      margin: 0 auto 10px;
+      width: 78%;
     }
 
     .activity-title {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--cafe-oscuro);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .teams-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
+      max-width: 252px;
+      margin: 0 auto;
     }
 
     .team-card-blue {
-      background: linear-gradient(180deg, #f2f8fc 0%, #e1eff8 100%);
-      border: 1.5px solid #b4d2e8;
-      border-radius: 12px;
-      padding: 12px 8px;
+      background: linear-gradient(180deg, rgba(242, 248, 252, 0.92) 0%, rgba(225, 239, 248, 0.94) 100%);
+      border: 1.3px solid #b4d2e8;
+      border-radius: 10px;
+      padding: 9px 6px;
+      box-shadow: 0 3px 8px rgba(74, 53, 37, 0.05);
     }
 
     .team-card-pink {
-      background: linear-gradient(180deg, #fdf3f5 0%, #fae4e9 100%);
-      border: 1.5px solid #e7b5c1;
-      border-radius: 12px;
-      padding: 12px 8px;
+      background: linear-gradient(180deg, rgba(253, 243, 245, 0.92) 0%, rgba(250, 228, 233, 0.94) 100%);
+      border: 1.3px solid #e7b5c1;
+      border-radius: 10px;
+      padding: 9px 6px;
+      box-shadow: 0 3px 8px rgba(74, 53, 37, 0.05);
     }
 
-    .team-emoji { font-size: 1.35rem; margin-bottom: 2px; }
-    .team-name { font-weight: 700; font-size: 1.06rem; color: var(--cafe-oscuro); }
-    .team-gift { font-size: 0.98rem; color: var(--cafe-medio); line-height: 1.25; margin-top: 3px; }
+    .team-emoji { font-size: 1.18rem; margin-bottom: 1px; }
+    .team-name { font-weight: 700; font-size: 0.98rem; color: var(--cafe-oscuro); }
+    .team-gift { font-size: 0.88rem; font-weight: 600; color: var(--cafe-medio); line-height: 1.2; margin-top: 2px; }
 
     /* ==========================================================
        6. SUPERPOSICIÓN ALINEADA ABAJO: RECEPCIÓN + CONFIRMACIÓN + CUBOS ABC
@@ -896,8 +950,8 @@
     .superposed-story-stack {
       position: relative;
       z-index: 3;
-      padding-top: 26px;
-      margin-top: 6px;
+      padding-top: 24px;
+      margin-top: 12px;
     }
 
     .honey-oval-right {
@@ -1183,25 +1237,24 @@
     }
 
     /* ==========================================================
-       7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE (405px) Y GRACIAS
+       7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE, GRACIAS Y PASTO CORTADO POR LA MITAD
        ========================================================== */
     .closing-wrapper {
       position: relative;
       z-index: 6;
-      padding: 28px 18px 28px;
+      padding: 36px 18px 68px;
     }
 
     .closing-area {
       position: relative;
       z-index: 6;
       text-align: center;
-      padding-bottom: 12px;
     }
 
     .closing-bear-cloud {
-      width: 405px;
-      max-width: 96%;
-      margin: 0 auto -26px;
+      width: 390px;
+      max-width: 94%;
+      margin: 0 auto -36px;
       position: relative;
       z-index: 1;
       animation: floatSlow 4.5s ease-in-out infinite;
@@ -1219,17 +1272,19 @@
       font-family: 'Alex Brush', cursive;
       font-size: 3.45rem;
       font-weight: 400;
-      line-height: 0.92;
+      line-height: 0.9;
       color: var(--cafe-oscuro);
-      text-shadow: 0 2px 10px rgba(251, 247, 242, 0.95);
+      text-shadow: 0 2px 10px rgba(251, 247, 242, 0.98);
     }
 
     .thanks-sub {
       position: relative;
       z-index: 2;
       font-size: 1.15rem;
+      font-weight: 600;
       color: var(--cafe-medio);
       margin-top: 2px;
+      text-shadow: 0 1px 8px rgba(251, 247, 242, 0.98);
     }
   </style>
 </head>
@@ -1244,7 +1299,7 @@
   </div>
 
   <!-- =======================================================================
-       1. PORTADA CON SOBRE FIJO EN SU POSICIÓN ORIGINAL Y TEXTO ACERCADO ARRIBA
+       1. PORTADA CON SOBRE Y PASTO CORTADO POR LA MITAD ABAJO
        ======================================================================= -->
   <div id="envelope-screen">
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-left">
@@ -1343,10 +1398,13 @@
       </div>
       <img src="sticker_amor.png" alt="¡Con Amor!" class="sticker-love-img">
     </div>
+
+    <!-- Pasto decorativo anclado más abajo para cortar por la mitad -->
+    <img src="pasto_base.png" alt="" class="bottom-grass-border">
   </div>
 
   <!-- =======================================================================
-       2. TARJETA INTERIOR CON FONDO DIVIDIDO AZUL/ROSA HASTA ABAJO Y NUBES COMPLETAS
+       2. TARJETA INTERIOR CON FONDO DIVIDIDO AZUL/ROSA Y ESTRELLAS CONTINUAS
        ======================================================================= -->
   <div class="phone-wrapper">
 
@@ -1354,7 +1412,7 @@
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-left">
     <img src="globos_esquina.png" alt="" class="corner-balloon balloon-top-right">
 
-    <!-- Capa continua de nubes acuarela hasta el final detrás de Confirmación -->
+    <!-- Capa continua de nubes acuarela hasta el final -->
     <div class="side-clouds-layer">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 60px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 260px;">
@@ -1368,6 +1426,7 @@
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 1860px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 2060px;">
       <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 2260px;">
+      <img src="nube_azul.png" alt="" class="cloud-strip-left" style="top: 2460px;">
 
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 60px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 260px;">
@@ -1381,17 +1440,20 @@
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 1860px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 2060px;">
       <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 2260px;">
+      <img src="nube_rosa.png" alt="" class="cloud-strip-right" style="top: 2460px;">
 
       <!-- Ramitas pegadas a cada pared -->
       <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 235px;">
       <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 660px;">
-      <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 1120px;">
-      <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 1740px;">
+      <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 1180px;">
+      <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 1780px;">
+      <img src="hoja_cafe.png" alt="" class="edge-leaf-left" style="top: 2280px;">
 
       <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 225px;">
       <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 650px;">
-      <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1110px;">
-      <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1730px;">
+      <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1170px;">
+      <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 1770px;">
+      <img src="hoja_verde.png" alt="" class="edge-leaf-right" style="top: 2270px;">
 
       <!-- Estrellas superiores -->
       <img src="estrella_dorada.png" alt="" class="star-png" style="left: 44px; top: 142px; width: 23px;">
@@ -1411,57 +1473,58 @@
       <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 34px; top: 560px; width: 21px;">
       <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 54px; top: 584px; width: 12px;">
 
-      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 26px; top: 790px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 44px; top: 814px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 26px; top: 798px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 44px; top: 822px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 26px; top: 820px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 44px; top: 844px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 26px; top: 828px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 44px; top: 852px; width: 12px;">
 
-      <!-- GRAN CONSTELACIÓN TUPIDA Y BRILLANTE ALREDEDOR DE LA ECOGRAFÍA (IZQUIERDA) -->
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 16px; top: 938px; width: 24px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 44px; top: 952px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 66px; top: 974px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 26px; top: 992px; width: 15px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 54px; top: 1018px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 18px; top: 1036px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 38px; top: 1058px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 68px; top: 1072px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 22px; top: 1094px; width: 23px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 52px; top: 1114px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 72px; top: 1138px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 30px; top: 1152px; width: 16px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 56px; top: 1178px; width: 21px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 18px; top: 1194px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 44px; top: 1216px; width: 17px;">
+      <!-- ESTRELLAS EQUILIBRADAS JUNTO A LA ECOGRAFÍA (IZQUIERDA: 1015px - 1315px) -->
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 20px; top: 1022px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 56px; top: 1054px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 28px; top: 1094px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 62px; top: 1138px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 22px; top: 1178px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 58px; top: 1218px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 26px; top: 1264px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 54px; top: 1302px; width: 12px;">
 
-      <!-- GRAN CONSTELACIÓN TUPIDA Y BRILLANTE ALREDEDOR DE LA ECOGRAFÍA (DERECHA) -->
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 16px; top: 942px; width: 24px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 44px; top: 956px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 66px; top: 978px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 26px; top: 996px; width: 15px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 54px; top: 1022px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 18px; top: 1040px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 38px; top: 1062px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 68px; top: 1076px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 22px; top: 1098px; width: 23px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 52px; top: 1118px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 72px; top: 1142px; width: 18px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 30px; top: 1156px; width: 16px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 56px; top: 1182px; width: 21px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 18px; top: 1198px; width: 13px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 44px; top: 1220px; width: 17px;">
+      <!-- ESTRELLAS EQUILIBRADAS JUNTO A LA ECOGRAFÍA (DERECHA: 1015px - 1315px) -->
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 20px; top: 1026px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 56px; top: 1058px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 28px; top: 1098px; width: 19px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 62px; top: 1142px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 22px; top: 1182px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 58px; top: 1222px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 26px; top: 1268px; width: 18px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 54px; top: 1306px; width: 12px;">
 
-      <!-- Estrellas inferiores -->
-      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 36px; top: 1340px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 20px; top: 1364px; width: 12px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 36px; top: 1354px; width: 19px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 20px; top: 1378px; width: 12px;">
+      <!-- PATRÓN CONTINUO DE ESTRELLAS DESPUÉS DE LA ECOGRAFÍA (IZQUIERDA Y DERECHA HASTA EL FINAL) -->
+      <img src="estrella_dorada.png" alt="" class="star-png" style="left: 28px; top: 1430px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 16px; top: 1456px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 28px; top: 1440px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 16px; top: 1466px; width: 12px;">
 
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 38px; top: 2040px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 22px; top: 2088px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 54px; top: 2068px; width: 11px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 38px; top: 2044px; width: 22px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 22px; top: 2092px; width: 14px;">
-      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 54px; top: 2072px; width: 11px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 22px; top: 1620px; width: 21px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 42px; top: 1646px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 22px; top: 1630px; width: 21px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="right: 42px; top: 1656px; width: 12px;">
+
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 26px; top: 1850px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="left: 46px; top: 1874px; width: 12px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 26px; top: 1860px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 46px; top: 1884px; width: 12px;">
+
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 34px; top: 2110px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 18px; top: 2145px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="left: 52px; top: 2132px; width: 11px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 34px; top: 2114px; width: 22px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 18px; top: 2149px; width: 14px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="right: 52px; top: 2136px; width: 11px;">
+
+      <img src="estrella_dorada.png" alt="" class="star-png star-d3" style="left: 36px; top: 2360px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d1" style="left: 20px; top: 2386px; width: 13px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d4" style="right: 36px; top: 2368px; width: 20px;">
+      <img src="estrella_dorada.png" alt="" class="star-png star-d2" style="right: 20px; top: 2394px; width: 13px;">
 
       <!-- Puntos dorados tupidos (izquierda) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 122px; width: 11px;">
@@ -1478,28 +1541,53 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 48px; top: 534px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 44px; top: 612px; width: 10px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="left: 22px; top: 632px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 735px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 50px; top: 765px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 20px; top: 885px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 38px; top: 915px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 755px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 50px; top: 785px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 20px; top: 945px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 38px; top: 975px; width: 7px;">
 
-      <!-- Puntos dorados tupidos junto a la ecografía (izquierda) -->
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 46px; top: 945px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 72px; top: 972px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1008px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 52px; top: 1048px; width: 12px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 76px; top: 1082px; width: 8px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 22px; top: 1118px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 48px; top: 1150px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 1188px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 68px; top: 1205px; width: 8px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1245px; width: 10px;">
+      <!-- LLUVIA TUPIDA DE PUNTICOS DORADOS EN DISTINTOS TAMAÑOS JUNTO A LA ECOGRAFÍA (IZQUIERDA: 1005px - 1345px) -->
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 48px; top: 1008px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 16px; top: 1014px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 68px; top: 1028px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 44px; top: 1038px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 14px; top: 1052px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 38px; top: 1066px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 74px; top: 1074px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 52px; top: 1084px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 18px; top: 1088px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 62px; top: 1106px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 42px; top: 1120px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 16px; top: 1126px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 78px; top: 1132px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 34px; top: 1146px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 54px; top: 1158px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 72px; top: 1168px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 14px; top: 1170px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 48px; top: 1188px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 66px; top: 1202px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 20px; top: 1212px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 42px; top: 1226px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 76px; top: 1236px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 56px; top: 1246px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 16px; top: 1252px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 46px; top: 1274px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 70px; top: 1282px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 22px; top: 1296px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 38px; top: 1316px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 64px; top: 1326px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 18px; top: 1338px; width: 9px;">
 
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 1495px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 44px; top: 1530px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 56px; top: 1625px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 32px; top: 2145px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 54px; top: 2182px; width: 7px;">
+      <!-- Puntos dorados continuos hacia abajo (izquierda) -->
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 20px; top: 1510px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 40px; top: 1550px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 26px; top: 1710px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 48px; top: 1750px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 22px; top: 1960px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 46px; top: 2010px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 28px; top: 2210px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 50px; top: 2255px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="left: 24px; top: 2440px; width: 10px;">
 
       <!-- Puntos dorados tupidos (derecha) -->
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 124px; width: 11px;">
@@ -1516,31 +1604,56 @@
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 48px; top: 538px; width: 7px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 616px; width: 10px;">
       <img src="punto_dorado.png" alt="" class="dot-png" style="right: 22px; top: 636px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 740px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 50px; top: 770px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 20px; top: 890px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 38px; top: 920px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 760px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 50px; top: 790px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 20px; top: 950px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 38px; top: 980px; width: 7px;">
 
-      <!-- Puntos dorados tupidos junto a la ecografía (derecha) -->
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 46px; top: 950px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 72px; top: 976px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1012px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 52px; top: 1052px; width: 12px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 76px; top: 1086px; width: 8px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 22px; top: 1122px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 48px; top: 1154px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 1192px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 68px; top: 1208px; width: 8px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1248px; width: 10px;">
+      <!-- LLUVIA TUPIDA DE PUNTICOS DORADOS EN DISTINTOS TAMAÑOS JUNTO A LA ECOGRAFÍA (DERECHA: 1010px - 1350px) -->
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 48px; top: 1012px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 16px; top: 1018px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 68px; top: 1032px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 1042px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 14px; top: 1056px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 38px; top: 1070px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 74px; top: 1078px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 52px; top: 1088px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 18px; top: 1092px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 62px; top: 1110px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 42px; top: 1124px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 16px; top: 1130px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 78px; top: 1136px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 34px; top: 1150px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 54px; top: 1162px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 72px; top: 1172px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 14px; top: 1174px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 48px; top: 1192px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 66px; top: 1206px; width: 5px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 20px; top: 1216px; width: 9px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 42px; top: 1230px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 76px; top: 1240px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 56px; top: 1250px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 16px; top: 1256px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 46px; top: 1278px; width: 12px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 70px; top: 1286px; width: 6px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 22px; top: 1300px; width: 8px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 38px; top: 1320px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 64px; top: 1330px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 18px; top: 1342px; width: 9px;">
 
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 1500px; width: 11px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 44px; top: 1535px; width: 7px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 56px; top: 1630px; width: 9px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 32px; top: 2150px; width: 10px;">
-      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 54px; top: 2186px; width: 7px;">
+      <!-- Puntos dorados continuos hacia abajo (derecha) -->
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 20px; top: 1515px; width: 11px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 40px; top: 1555px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 26px; top: 1715px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 48px; top: 1755px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 22px; top: 1965px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 46px; top: 2015px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 28px; top: 2215px; width: 10px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 50px; top: 2260px; width: 7px;">
+      <img src="punto_dorado.png" alt="" class="dot-png" style="right: 24px; top: 2445px; width: 10px;">
     </div>
 
-    <!-- SECCIÓN PAPÁS CON EL ARCO MEDIANO Y USTEDES +30% MÁS GRANDES -->
+    <!-- SECCIÓN PAPÁS CON EL ARCO MEDIANO -->
     <section class="hero-section">
       <p class="hero-intro">La dulce espera está por darnos una gran sorpresa...</p>
       <h1 class="hero-script-title">¿Niño o Niña?</h1>
@@ -1562,7 +1675,7 @@
       </div>
     </section>
 
-    <!-- FECHA + CUENTA REGRESIVA + ECOGRAFÍA CON OSITO ASOMBRADO -->
+    <!-- FECHA + CUENTA REGRESIVA + ECOGRAFÍA REALZADA -->
     <section class="date-countdown-section">
       <div class="date-row">
         <div class="date-wing">SÁBADO<br>ENERO</div>
@@ -1582,6 +1695,8 @@
       </div>
 
       <div class="ultrasound-hanging-stage">
+        <div class="ultrasound-gold-halo" aria-hidden="true"></div>
+
         <img src="ganchos_ecografia.png" alt="Cuerda con ganchitos de madera" class="clothespins-string-img">
         <div class="ultrasound-polaroid-frame">
           <img src="foto_ecografia.jpg" alt="Ecografía">
@@ -1593,19 +1708,21 @@
 
       <div class="baby-emblem-below">
         <span class="flourish-line"></span>
-        <span class="baby-emblem-text">✦ Nuestro Bebé ✦</span>
+        <img src="estrella_dorada.png" alt="" class="baby-emblem-star">
+        <span class="baby-emblem-text">Nuestro Bebé</span>
+        <img src="estrella_dorada.png" alt="" class="baby-emblem-star">
         <span class="flourish-line"></span>
       </div>
     </section>
 
     <!-- =======================================================================
-         5. VESTIMENTA Y PREDICCIÓN
+         5. VESTIMENTA Y PREDICCIÓN DENTRO DEL MARCO DORADO DE ROPITA
          ======================================================================= -->
     <div class="dress-section-wrapper">
-      <div class="dress-activity-card">
+      <div class="dress-illustrated-card">
         <div class="dress-headline">Acompáñanos vistiendo de blanco</div>
         <p class="dress-text">
-          Si te es posible, ven con prendas blancas para llenar este momento especial de luz y armonía.
+          Si te es posible, ven de blanco y trae un obsequio para nuestro bebé según tu predicción:
         </p>
 
         <div class="activity-divider"></div>
@@ -1615,13 +1732,13 @@
           <div class="team-card-blue">
             <div class="team-emoji">🩵</div>
             <div class="team-name">Team Niño</div>
-            <div class="team-gift">Trae pañales</div>
+            <div class="team-gift">Pañales + prenda unisex</div>
           </div>
 
           <div class="team-card-pink">
             <div class="team-emoji">🎀</div>
             <div class="team-name">Team Niña</div>
-            <div class="team-gift">Trae pañitos</div>
+            <div class="team-gift">Pañitos + prenda unisex</div>
           </div>
         </div>
       </div>
@@ -1634,7 +1751,7 @@
 
       <!-- Bloque derecho: Recepción Las Aradas -->
       <section class="honey-oval-right">
-        <!-- 3 estrellitas blancas asimétricas y desorganizadas junto a los textos de Recepción -->
+        <!-- 3 estrellitas blancas asimétricas junto a los textos de Recepción -->
         <svg class="white-sparkle-star star-d2" style="right: 42px; top: 62px; width: 17px; height: 17px;" viewBox="0 0 24 24">
           <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffffff"/>
         </svg>
@@ -1752,7 +1869,7 @@
     </div>
 
     <!-- =======================================================================
-         7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE (405px) Y GRACIAS
+         7. CIERRE FINAL CON OSITO DORMIDO EN LA NUBE, GRACIAS Y PASTO CORTADO POR LA MITAD
          ======================================================================= -->
     <div class="closing-wrapper">
       <div class="closing-area">
@@ -1763,6 +1880,9 @@
         <div class="thanks-sub">por ser parte de este día tan especial</div>
       </div>
     </div>
+
+    <!-- Pasto decorativo anclado más abajo para cortar por la mitad -->
+    <img src="pasto_base.png" alt="" class="bottom-grass-border">
 
   </div>
 
